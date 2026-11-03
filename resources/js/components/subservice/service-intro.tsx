@@ -1,55 +1,38 @@
-import { useRef } from 'react';
-import { useGrain } from '@/hooks/use-grain';
-
 interface ServiceIntroProps {
     label?: string;
     text: string;
 }
 
 /**
- * ServiceIntro — the "Why Us" section below the hero.
+ * ServiceIntro — Section 2: "Why us"
  *
- * Props:
- *   label – left column label (default "Why Us")
- *   text  – the body paragraph
+ * Exact replica of the ESE Agency layout:
+ * - 12-column CSS grid (.utl__grid)
+ * - Left column (.utl__side-heading): 5 cols desktop, 3 cols tablet, 12 cols mobile
+ * - Right column (.utl__grid-block): 7 cols desktop, 9 cols tablet, 12 cols mobile
+ * - Typography: 16px label (normal weight, line-height 1.1), 22px paragraph (light weight, line-height 1.3)
  */
 export default function ServiceIntro({
-    label = 'Why Us',
+    label = 'Why us',
     text,
 }: ServiceIntroProps) {
-    const grainRef = useRef<HTMLCanvasElement>(null);
-    useGrain(grainRef);
-
     return (
-        <section className="relative overflow-hidden bg-black text-white">
-            {/* Grain overlay */}
-            <canvas
-                ref={grainRef}
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-0 h-full w-full"
-            />
-            {/* Top border line */}
-            <div className="mx-6 border-t border-white/10 sm:mx-10" />
+        <div
+            cb-textreveal-style="hero-paragraph"
+            cb-textreveal-element="text"
+            className="utl__grid relative z-10 grid w-full grid-cols-12 gap-5"
+        >
+            {/* Left side heading */}
+            <h3 className="utl__side-heading col-span-12 text-[16px] font-normal leading-[1.1] text-white md:col-span-3 lg:col-span-5">
+                {label}
+            </h3>
 
-            {/* Content */}
-            <div className="relative z-10 mx-auto flex max-w-7xl flex-col gap-4 px-6 py-12 sm:flex-row sm:gap-28 sm:px-10 sm:py-24">
-                {/* Left — label */}
-                <div className="shrink-0 pt-1 sm:w-[340px]">
-                    <span className="text-xs tracking-widest text-white/50 uppercase">
-                        {label}
-                    </span>
-                </div>
-
-                {/* Right — body text */}
-                <div className="max-w-2xl flex-1">
-                    <p className="text-base leading-relaxed text-white/85 sm:text-lg lg:text-xl">
-                        {text}
-                    </p>
-                </div>
+            {/* Right grid block with lead paragraph */}
+            <div className="utl__grid-block col-span-12 md:col-span-9 lg:col-span-7">
+                <p className="utl__paragraph w-full text-left text-[18px] font-light leading-[1.3] text-white/90 sm:text-[22px]">
+                    {text}
+                </p>
             </div>
-
-            {/* Bottom border line */}
-            <div className="mx-6 border-b border-white/10 sm:mx-10" />
-        </section>
+        </div>
     );
 }

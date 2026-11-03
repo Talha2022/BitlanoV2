@@ -1,168 +1,173 @@
-import { useState, useEffect, useRef } from 'react';
-import { useGrain } from '@/hooks/use-grain';
+import { useState, useRef, useEffect } from 'react';
+import type { ServiceOffer } from '@/data/services';
 
-/**
- * Animated TV static canvas component rendered on row hover.
- */
-function TVStaticCanvas({ active }: { active: boolean }) {
-    const canvasRef = useRef<HTMLCanvasElement>(null);
-    const rafRef = useRef<number | null>(null);
+interface ServiceOffersProps {
+    label?: string;
+    offers?: (string | ServiceOffer)[];
+}
+
+interface AccordionItemProps {
+    title: string;
+    description?: string;
+    isOpen: boolean;
+    onToggle: () => void;
+}
+
+function AccordionRow({
+    title,
+    description,
+    isOpen,
+    onToggle,
+}: AccordionItemProps) {
+    const [isHovered, setIsHovered] = useState(false);
+    const bodyRef = useRef<HTMLDivElement>(null);
+    const [height, setHeight] = useState(0);
 
     useEffect(() => {
-        if (!active) return;
-        const canvas = canvasRef.current;
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d', { alpha: false });
-        if (!ctx) return;
+        if (!bodyRef.current) return;
+        setHeight(isOpen ? bodyRef.current.scrollHeight : 0);
+    }, [isOpen]);
 
-        const resize = () => {
-            canvas.width = Math.max(canvas.offsetWidth, 300);
-            canvas.height = Math.max(canvas.offsetHeight, 80);
-        };
-        resize();
-
-        const draw = () => {
-            const { width, height } = canvas;
-            if (width === 0 || height === 0) return;
-            const imageData = ctx.createImageData(width, height);
-            const data = imageData.data;
-
-            for (let i = 0; i < data.length; i += 4) {
-                const v = (Math.random() * 255) | 0;
-                data[i] = v;
-                data[i + 1] = v;
-                data[i + 2] = v;
-                data[i + 3] = 255;
-            }
-
-            ctx.putImageData(imageData, 0, 0);
-            rafRef.current = requestAnimationFrame(draw);
-        };
-
-        draw();
-
-        return () => {
-            if (rafRef.current) cancelAnimationFrame(rafRef.current);
-        };
-    }, [active]);
+    const activeOrHovered = isHovered || isOpen;
 
     return (
-        <canvas
-            ref={canvasRef}
-            className={`pointer-events-none absolute inset-0 z-0 h-full w-full transition-opacity duration-300 ${
-                active ? 'opacity-35' : 'opacity-0'
+        <div
+            cb-dd-element="item"
+            role="listitem"
+            className={`utl-dd__collection-item relative border-b border-white/15 transition-colors duration-300 last:border-b-0 ${
+                isOpen ? 'dd-open' : ''
             }`}
-            style={{ mixBlendMode: 'screen' }}
-        />
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+        >
+            {/* Hover Background Layer */}
+            <div
+                className="utl-dd__hover pointer-events-none absolute inset-x-0 bottom-0 bg-[#1f1f1f] transition-[height] duration-300 ease-[cubic-bezier(.165,.84,.44,1)]"
+                style={{ height: activeOrHovered ? '100%' : '0%' }}
+            />
+
+            {/* Accordion Trigger Button */}
+            <button
+                type="button"
+                cb-dd-element="button"
+                onClick={onToggle}
+                className="utl-dd__button group relative z-10 flex w-full cursor-pointer items-center justify-between py-8 text-left transition-all duration-300 ease-[cubic-bezier(.165,.84,.44,1)]"
+                style={{
+                    paddingLeft: activeOrHovered ? '30px' : '0px',
+                    paddingRight: activeOrHovered ? '30px' : '0px',
+                }}
+                aria-expanded={isOpen}
+            >
+                {/* Heading */}
+                <h4 className="utl-dd__heading relative z-10 flex-1 text-[28px] font-normal leading-none tracking-[-0.05em] text-white sm:text-[36px]">
+                    {title}
+                </h4>
+
+                {/* Circular Icon with hover/open white fill */}
+                <div
+                    className={`utl-dd__icon relative z-10 ml-4 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/12 transition-colors duration-300 ${
+                        activeOrHovered ? 'text-black' : 'text-white'
+                    }`}
+                >
+                    <div
+                        className="utl-dd__icon-embed relative z-10 flex h-3 w-3 items-center justify-center transition-transform duration-300 ease-[cubic-bezier(.165,.84,.44,1)]"
+                        style={{
+                            transform: isOpen ? 'scaleY(-1)' : 'scaleY(1)',
+                        }}
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="12"
+                            height="12"
+                            viewBox="0 0 12 12"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1"
+                        >
+                            <path d="M6 2v7" />
+                            <path d="M3 6l3 3 3-3" strokeLinejoin="round" />
+                        </svg>
+                    </div>
+
+                    {/* White circular background fill on hover or open */}
+                    <div
+                        className="utl-dd__icon-bg pointer-events-none absolute inset-0 rounded-full bg-white transition-all duration-300 ease-[cubic-bezier(.165,.84,.44,1)]"
+                        style={{
+                            opacity: activeOrHovered ? 1 : 0,
+                            transform: activeOrHovered ? 'scale(1)' : 'scale(0.7)',
+                        }}
+                    />
+                </div>
+            </button>
+
+            {/* Expandable Description Content */}
+            <div
+                cb-dd-element="list"
+                className="utl-dd__list relative z-10 overflow-hidden bg-[#1f1f1f] transition-[height] duration-300 ease-[cubic-bezier(.165,.84,.44,1)]"
+                style={{ height: `${height}px` }}
+            >
+                <div
+                    ref={bodyRef}
+                    className="utl-dd__list__wrapper px-5 pb-8 sm:px-[30px]"
+                >
+                    <div className="utl__paragraph text-left text-[18px] font-light leading-relaxed text-white/80 sm:text-[20px]">
+                        {description ||
+                            `We bring tailored strategy and complete technical precision to ${title.toLowerCase()}.`}
+                    </div>
+                </div>
+            </div>
+        </div>
     );
 }
 
-const defaultOffers = [
-    'Concept/Wireframing',
-    'Web Design',
-    'Web Development',
-    'SEO measures',
-];
-
-interface ServiceOffersProps {
-    offers?: string[];
-    label?: string;
-}
-
+/**
+ * ServiceOffers — Section 3: "What we offer"
+ *
+ * Exact replica of the ESE Agency accordion:
+ * - 12-column CSS grid (.utl__grid)
+ * - Left column (.utl__side-heading): 5 cols desktop, 3 cols tablet, 12 cols mobile
+ * - Right column (.utl-dd__collection-container): 7 cols desktop, 9 cols tablet, 12 cols mobile
+ * - Interactive accordion with expanding #1f1f1f background, arrow flip, and padding expansion
+ */
 export default function ServiceOffers({
-    offers = defaultOffers,
-    label = 'Our offer',
+    label = 'What we offer',
+    offers = [],
 }: ServiceOffersProps) {
-    const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-    const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
-    const grainRef = useRef<HTMLCanvasElement>(null);
-    useGrain(grainRef);
+    const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+    const normalizedOffers: ServiceOffer[] = offers.map((o) =>
+        typeof o === 'string' ? { title: o } : o,
+    );
 
     return (
-        <section className="relative overflow-hidden border-b border-white/10 bg-black px-6 py-20 font-sans text-white sm:px-10 lg:px-16 lg:py-28">
-            {/* Grain overlay */}
-            <canvas
-                ref={grainRef}
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-0 h-full w-full"
-            />
+        <div className="utl__grid relative z-10 grid w-full grid-cols-12 gap-5">
+            {/* Left side heading */}
+            <h3 className="utl__side-heading col-span-12 text-[16px] font-normal leading-[1.1] text-white md:col-span-3 lg:col-span-5">
+                {label}
+            </h3>
 
-            <div className="relative z-10 mx-auto flex max-w-7xl flex-col gap-12 lg:flex-row lg:gap-16">
-                {/* Left Column: Title & Interactive Circle Accent */}
-                <div className="flex w-full flex-col items-start justify-between pt-2 lg:w-1/3">
-                    <span className="text-xs font-medium tracking-widest text-white/50 uppercase sm:text-sm">
-                        {label}
-                    </span>
-                </div>
-
-                {/* Right Column: List of Offer Items */}
-                <div className="flex w-full flex-col lg:w-2/3">
-                    {offers.map((offerTitle, index) => {
-                        const isHovered = hoveredIndex === index;
-                        const isExpanded = expandedIndex === index;
-
-                        return (
-                            <div
-                                key={offerTitle}
-                                onMouseEnter={() => setHoveredIndex(index)}
-                                onMouseLeave={() => setHoveredIndex(null)}
-                                onClick={() =>
-                                    setExpandedIndex(isExpanded ? null : index)
-                                }
-                                className="group relative cursor-pointer overflow-hidden border-b border-white/15 transition-all duration-300"
-                            >
-                                {/* TV Static Noise Canvas Background */}
-                                <TVStaticCanvas active={isHovered} />
-
-                                {/* Subtly darker base overlay when hovered */}
-                                <div
-                                    className={`pointer-events-none absolute inset-0 z-0 bg-white/[0.03] transition-opacity duration-300 ${
-                                        isHovered ? 'opacity-100' : 'opacity-0'
-                                    }`}
-                                />
-
-                                {/* Main Content Row */}
-                                <div className="relative z-10 flex items-center justify-between px-4 py-7 transition-all duration-300 group-hover:translate-x-2 sm:px-6 sm:py-9">
-                                    {/* Offer Item Title */}
-                                    <h3 className="text-2xl font-semibold tracking-tight text-white/90 transition-colors duration-200 group-hover:text-white sm:text-4xl lg:text-[44px]">
-                                        {offerTitle}
-                                    </h3>
-
-                                    {/* Down Arrow Circular Icon */}
-                                    <div
-                                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 text-white/60 transition-all duration-300 sm:h-9 sm:w-9 ${
-                                            isHovered
-                                                ? 'scale-110 border-white bg-white/10 text-white'
-                                                : ''
-                                        } ${isExpanded ? 'rotate-180 bg-white text-black' : 'rotate-0'}`}
-                                    >
-                                        <svg
-                                            className="h-3.5 w-3.5 stroke-current sm:h-4 sm:w-4"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            strokeWidth="2.5"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        >
-                                            <path d="M12 5v14M5 12l7 7 7-7" />
-                                        </svg>
-                                    </div>
-                                </div>
-
-                                {/* Optional Expandable Details */}
-                                {isExpanded && (
-                                    <div className="animate-fadeIn relative z-10 border-t border-white/5 px-4 pt-1 pb-6 text-base leading-relaxed text-white/70 sm:px-6 sm:text-lg">
-                                        We combine strategic execution with
-                                        cutting-edge craftsmanship to deliver
-                                        tailored results for{' '}
-                                        {offerTitle.toLowerCase()}.
-                                    </div>
-                                )}
-                            </div>
-                        );
-                    })}
+            {/* Right accordion collection */}
+            <div
+                data-barba-prevent="all"
+                className="utl-dd__collection-container col-span-12 w-full md:col-span-9 lg:col-span-7"
+            >
+                <div
+                    role="list"
+                    className="utl-dd__collection-wrapper flex w-full flex-col"
+                >
+                    {normalizedOffers.map((offer, index) => (
+                        <AccordionRow
+                            key={offer.title}
+                            title={offer.title}
+                            description={offer.description}
+                            isOpen={openIndex === index}
+                            onToggle={() =>
+                                setOpenIndex(openIndex === index ? null : index)
+                            }
+                        />
+                    ))}
                 </div>
             </div>
-        </section>
+        </div>
     );
 }

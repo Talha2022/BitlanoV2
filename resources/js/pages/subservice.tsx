@@ -5,7 +5,6 @@ import ServiceIntro from '@/components/subservice/service-intro';
 import ServiceOffers from '@/components/subservice/service-offers';
 import ServiceStatement from '@/components/subservice/service-statement';
 import OtherExpertise from '@/components/subservice/other-expertise';
-// import SequenceCTA from '@/components/subservice/sequence-cta';
 import { services, type ServiceData } from '@/data/services';
 
 interface SubserviceProps {
@@ -32,27 +31,52 @@ export default function Subservice({ slug }: SubserviceProps) {
         <>
             <Head title={serviceData.title} />
 
-            <div className="flex min-h-screen w-full flex-col">
+            <div className="lay__page min-h-screen w-full bg-black text-white selection:bg-white selection:text-black">
+                {/* Section 1: Hero */}
                 <ServiceHero
                     title={serviceData.title}
                     label={serviceData.label}
+                    ticker={serviceData.ticker}
                     bgImage={serviceData.bg}
                 />
 
-                <ServiceIntro text={serviceData.intro} />
+                {/* Sections 2 & 3: Overlapping Next Section (.ang-hero__next-section) */}
+                <div className="lay__section ang-hero__next-section relative z-10 -mt-[60svh] pb-[100px] sm:pb-[130px] lg:pb-[150px]">
+                    <div className="lay__container rows-150 mx-auto flex w-full max-w-[2000px] flex-col gap-[100px] px-5 sm:gap-[130px] sm:px-10 lg:gap-[150px] lg:px-[60px]">
+                        {/* Divider Line */}
+                        <div className="utl__line h-[1px] w-full bg-white/15" />
 
-                <ServiceOffers offers={serviceData.offers} />
+                        {/* Section 2: Why us (ServiceIntro) */}
+                        <ServiceIntro
+                            label="Why us"
+                            text={serviceData.intro}
+                        />
 
-                <ServiceStatement
-                    text={serviceData.statement}
-                    stats={serviceData.stats}
-                />
+                        {/* Divider Line */}
+                        <div className="utl__line h-[1px] w-full bg-white/15" />
 
-                <OtherExpertise currentSlug={slug} />
+                        {/* Section 3: What we offer (ServiceOffers) */}
+                        <ServiceOffers
+                            label="What we offer"
+                            offers={serviceData.offers}
+                        />
 
-                {/* <SequenceCTA /> */}
+                        {/* Divider Line */}
+                        <div className="utl__line h-[1px] w-full bg-white/15" />
 
-                {/* Other subservice specific components will be imported and placed here */}
+                        {/* Section 4: Service Statement & Stats */}
+                        <ServiceStatement
+                            text={serviceData.statement}
+                            stats={serviceData.stats}
+                        />
+
+                        {/* Divider Line */}
+                        <div className="utl__line h-[1px] w-full bg-white/15" />
+
+                        {/* Section 5: Other Expertise */}
+                        <OtherExpertise currentSlug={slug} />
+                    </div>
+                </div>
             </div>
         </>
     );

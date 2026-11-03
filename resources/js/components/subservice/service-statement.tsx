@@ -1,6 +1,3 @@
-import { useRef } from 'react';
-import { useGrain } from '@/hooks/use-grain';
-
 interface Stat {
     value: string;
     label: string;
@@ -13,12 +10,12 @@ interface ServiceStatementProps {
 }
 
 /**
- * ServiceStatement — large editorial quote with stats below a divider.
+ * ServiceStatement — Section 4: Editorial statement and stats grid
  *
- * Props:
- *   label  – small top-left label (default "This is Bitlano")
- *   text   – the large statement paragraph
- *   stats  – array of { value, label } objects (default: Projects / Awards / Years)
+ * Exact replica of the ESE Agency layout:
+ * - .utl-lead__block with inline-block heading ("This is Bitlano") and inline lead paragraph
+ * - .utl__line divider
+ * - .utl__grid.numbers with 3-column stats (.fct__number at 100px and .fct__paragraph at 16px)
  */
 export default function ServiceStatement({
     label = 'This is Bitlano',
@@ -29,61 +26,39 @@ export default function ServiceStatement({
         { value: '7', label: 'Years of Experience' },
     ],
 }: ServiceStatementProps) {
-    const grainRef = useRef<HTMLCanvasElement>(null);
-    useGrain(grainRef);
-
     return (
-        <section className="relative overflow-hidden bg-black text-white">
-            {/* Grain overlay */}
-            <canvas
-                ref={grainRef}
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-0 h-full w-full"
-            />
-
-            {/* Top border */}
-            <div className="relative z-10 mx-6 border-t border-white/10 sm:mx-10" />
-
-            {/* Upper block — label + large text */}
-            <div className="relative z-10 mx-auto max-w-7xl px-6 pt-12 pb-14 sm:px-10 sm:pt-16 sm:pb-20">
-                <div className="flex flex-col gap-4 sm:flex-row sm:gap-16">
-                    {/* Left — small label */}
-                    <div className="shrink-0 pt-2 sm:w-64">
-                        <span className="text-xs tracking-widest text-white/50 uppercase">
-                            {label}
-                        </span>
-                    </div>
-
-                    {/* Right — large statement */}
-                    <div className="flex-1">
-                        <p className="text-2xl leading-tight font-light tracking-tight text-white sm:text-3xl lg:text-4xl xl:text-5xl">
-                            {text}
-                        </p>
-                    </div>
-                </div>
+        <>
+            {/* Editorial Lead Statement */}
+            <div
+                cb-scrolltrigger-element="20"
+                className="utl-lead__block relative z-10 w-full"
+            >
+                <h3 className="utl-lead__heading mr-[4em] mb-4 inline-block align-top text-[16px] font-normal leading-none text-white sm:mr-[8em] sm:mb-0">
+                    {label}
+                </h3>
+                <p className="utl-lead__paragraph inline text-[clamp(24px,4vw,75px)] font-light leading-[1.25] tracking-[-0.015em] text-white">
+                    {text}
+                </p>
             </div>
 
-            {/* Mid divider */}
-            <div className="relative z-10 mx-6 border-t border-white/10 sm:mx-10" />
+            {/* Divider Line between statement and stats */}
+            <div className="utl__line h-[1px] w-full bg-white/15" />
 
-            {/* Lower block — stats */}
-            <div className="relative z-10 px-6 pt-10 pb-12 sm:px-10 sm:pt-12 sm:pb-16">
-                <div className="flex flex-wrap justify-center gap-10 sm:gap-24 lg:gap-72">
-                    {stats.map(({ value, label: statLabel }) => (
-                        <div key={statLabel} className="flex flex-col gap-2">
-                            <span className="text-4xl leading-none font-light text-white sm:text-5xl lg:text-6xl">
+            {/* Stats Numbers Grid */}
+            {stats && stats.length > 0 && (
+                <div className="utl__grid numbers relative z-10 grid w-full grid-cols-1 gap-y-[60px] md:grid-cols-3 md:gap-x-10 md:gap-y-0">
+                    {stats.map(({ value, label: statLabel }, idx) => (
+                        <div key={idx} className="utl__grid-block flex flex-col">
+                            <h4 className="fct__number mb-[10px] text-[70px] font-normal leading-none tracking-[-0.05em] text-white lg:text-[100px]">
                                 {value}
-                            </span>
-                            <span className="text-xs tracking-widest text-white/50 uppercase">
+                            </h4>
+                            <p className="fct__paragraph text-[16px] font-light leading-none text-white/80">
                                 {statLabel}
-                            </span>
+                            </p>
                         </div>
                     ))}
                 </div>
-            </div>
-
-            {/* Bottom border */}
-            <div className="relative z-10 mx-6 border-b border-white/10 sm:mx-10" />
-        </section>
+            )}
+        </>
     );
 }
