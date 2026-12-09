@@ -39,6 +39,29 @@ const legalLinkStyle: React.CSSProperties = {
     transition: 'color 0.2s ease',
 };
 
+const inputStyle: React.CSSProperties = {
+    padding: '8px',
+    borderRadius: '4px',
+    border: '1px solid #555',
+    background: '#222',
+    color: '#fff',
+    fontSize: '14px',
+};
+
+const textareaStyle: React.CSSProperties = {
+    ...inputStyle,
+    resize: 'vertical',
+};
+
+const buttonStyle: React.CSSProperties = {
+    padding: '8px 16px',
+    background: '#fff',
+    color: '#000',
+    border: 'none',
+    borderRadius: '4px',
+    cursor: 'pointer',
+};
+
 /* ─── Accordion item (mobile only) ─── */
 function AccordionItem({
     label,

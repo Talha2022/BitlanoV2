@@ -3,6 +3,11 @@ export type ServiceOffer = {
     description?: string;
 };
 
+export type ServiceFAQ = {
+    question: string;
+    answer: string;
+};
+
 export type ServiceData = {
     title: string;
     label: string;
@@ -12,6 +17,7 @@ export type ServiceData = {
     offers: (string | ServiceOffer)[];
     statement: string;
     stats: { value: string; label: string }[];
+    faqs: ServiceFAQ[];
 };
 
 export const services: Record<string, ServiceData> = {
@@ -50,6 +56,28 @@ export const services: Record<string, ServiceData> = {
             { value: '17', label: 'Awards' },
             { value: '7', label: 'Years of Experience' },
         ],
+        faqs: [
+            {
+                question: 'What types of campaigns does Bitlano produce?',
+                answer: 'We create integrated brand, product launch, awareness, and performance campaigns across digital, social media, out-of-home, print, and experiential channels — tailored to your audience and business goals.',
+            },
+            {
+                question: 'How long does it take to plan and launch a campaign?',
+                answer: 'Depending on scope and production requirements, a campaign typically takes 4 to 8 weeks from strategic kickoff and concepting to final asset delivery and media launch.',
+            },
+            {
+                question: 'Do you handle both creative concepting and production in-house?',
+                answer: 'Yes. From the guiding creative idea and copywriting to film, photography, motion design, and social-first assets, our in-house team manages the entire production pipeline.',
+            },
+            {
+                question: 'Can you manage media buying and cross-channel distribution?',
+                answer: 'We plan and orchestrate cross-channel media placements across paid social, display, search, and OOH, ensuring your creative reaches the right audience at the right moment.',
+            },
+            {
+                question: 'How do you measure campaign success and ROI?',
+                answer: 'We define clear KPIs before launch — from reach and brand lift to click-throughs and conversions — and provide transparent real-time reporting with continuous optimization.',
+            },
+        ],
     },
     'social-media': {
         title: 'Social Media',
@@ -85,6 +113,28 @@ export const services: Record<string, ServiceData> = {
             { value: '50+', label: 'Brands' },
             { value: '17', label: 'Awards' },
             { value: '7', label: 'Years of Experience' },
+        ],
+        faqs: [
+            {
+                question: 'Which social media platforms do you specialize in?',
+                answer: 'We create platform-native strategies and content for Instagram, TikTok, LinkedIn, YouTube Shorts, and Facebook — always adapting formats and storytelling to how each algorithm and community behaves.',
+            },
+            {
+                question: 'Do you handle content creation and filming?',
+                answer: 'Yes. We handle everything from monthly content planning and scripting to shooting, editing, motion graphics, and copywriting for Reels, TikToks, and static posts.',
+            },
+            {
+                question: 'Do you also take over community management?',
+                answer: 'We can manage daily community engagement, respond to comments and messages in your brand voice, and actively nurture relationships with your followers.',
+            },
+            {
+                question: 'How do you combine organic content with paid social ads?',
+                answer: 'We use organic content to test what resonates culturally and then amplify top-performing creatives through targeted Meta, TikTok, and LinkedIn ad campaigns for maximum ROI.',
+            },
+            {
+                question: 'How often will we receive performance reports?',
+                answer: 'You receive monthly performance reports breaking down reach, engagement, follower growth, and ad conversions, along with actionable recommendations for the next sprint.',
+            },
         ],
     },
     'branding-design': {
@@ -122,6 +172,28 @@ export const services: Record<string, ServiceData> = {
             { value: '17', label: 'Awards' },
             { value: '7', label: 'Years of Experience' },
         ],
+        faqs: [
+            {
+                question: 'What is included in a full branding & design project?',
+                answer: 'A complete branding project typically covers brand strategy and positioning, logo design, typography, color systems, visual language, brand guidelines, and key collateral touchpoints.',
+            },
+            {
+                question: 'How long does a brand identity or rebrand take?',
+                answer: 'Most brand identity projects take between 4 and 10 weeks, depending on whether we are refreshing an existing visual identity or building a comprehensive brand architecture from scratch.',
+            },
+            {
+                question: 'Can you refresh our existing brand without losing recognition?',
+                answer: 'Yes. We specialize in strategic brand evolutions — preserving the equity and trust you have already built while modernizing your visual system for digital and print.',
+            },
+            {
+                question: 'Will we receive comprehensive brand guidelines?',
+                answer: 'Every identity project concludes with a clear, practical brand manual or digital design system so your internal team and external partners can apply the brand consistently.',
+            },
+            {
+                question: 'Do you design packaging, print, and digital assets too?',
+                answer: 'Absolutely. Beyond the core identity, we design packaging, editorial layouts, pitch decks, social templates, and spatial branding so every touchpoint feels cohesive.',
+            },
+        ],
     },
     'employer-branding': {
         title: 'Employer Branding',
@@ -158,6 +230,28 @@ export const services: Record<string, ServiceData> = {
             { value: '17', label: 'Awards' },
             { value: '7', label: 'Years of Experience' },
         ],
+        faqs: [
+            {
+                question: 'What is an Employer Value Proposition (EVP) and why do we need one?',
+                answer: 'Your EVP defines what makes working at your company genuinely unique. It aligns your internal culture with external recruitment messaging so you attract candidates who truly fit.',
+            },
+            {
+                question: 'How do you capture authentic employee stories?',
+                answer: 'We conduct workshops and interviews with your team and produce authentic photo and video portraits that showcase real people, real projects, and genuine workplace culture.',
+            },
+            {
+                question: 'Can you run targeted recruitment campaigns for hard-to-fill roles?',
+                answer: 'Yes. We build data-driven recruitment campaigns on LinkedIn, Instagram, TikTok, and job platforms to reach both active applicants and passive top talent.',
+            },
+            {
+                question: 'Do you also design career pages and onboarding materials?',
+                answer: 'We design high-converting career pages, application flows, and branded onboarding kits that create a seamless, memorable candidate experience from first click to first day.',
+            },
+            {
+                question: 'How quickly can we see results from employer branding?',
+                answer: 'Paid recruitment campaigns can generate qualified applications within weeks, while a holistic employer brand builds sustainable long-term talent attraction and lower hiring costs.',
+            },
+        ],
     },
     websites: {
         title: 'Websites',
@@ -193,6 +287,28 @@ export const services: Record<string, ServiceData> = {
             { value: '80', label: 'Projects' },
             { value: '17', label: 'Awards' },
             { value: '7', label: 'Years of Experience' },
+        ],
+        faqs: [
+            {
+                question: 'How long does it take to design and develop a custom website?',
+                answer: 'Depending on complexity, custom animations, and integrations, a website project typically takes 4 to 12 weeks from wireframing and UX design to Webflow development and launch.',
+            },
+            {
+                question: 'Why do you build websites primarily with Webflow?',
+                answer: 'Webflow gives us full creative freedom for bespoke design, smooth animations, and clean semantic code — while empowering your team to edit content effortlessly without developer bottlenecks.',
+            },
+            {
+                question: 'Will our new website be optimized for search engines (SEO)?',
+                answer: 'Yes. Every site includes technical on-page SEO: fast load times, clean HTML structure, responsive mobile-first layouts, metadata, and schema readiness to help you rank and convert.',
+            },
+            {
+                question: 'Can you integrate APIs, CRM tools, or custom interactive features?',
+                answer: 'Absolutely. From custom filters and interactive product showcases to CRM, booking, and API integrations, we engineer websites tailored to your exact functional requirements.',
+            },
+            {
+                question: 'Do you provide training and ongoing support after launch?',
+                answer: 'We provide a tailored CMS handover for your team as well as ongoing maintenance, performance monitoring, and iterative feature support after your site goes live.',
+            },
         ],
     },
 };

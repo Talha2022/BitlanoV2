@@ -2,12 +2,12 @@ import { useState, useRef } from 'react';
 import { HudCard } from '@/components/home/hud-card';
 import { useGrain } from '@/hooks/use-grain';
 
-interface FAQItem {
+export interface FAQItem {
     question: string;
     answer: string;
 }
 
-const faqItems: FAQItem[] = [
+const defaultFaqItems: FAQItem[] = [
     {
         question: "How long does it take to design and develop a custom website?",
         answer: "The timeline for a custom website typically ranges from 4 to 12 weeks, depending on complexity, features, and the depth of the brand identity process. We prioritize quality and strategic alignment at every stage.",
@@ -34,7 +34,11 @@ const faqItems: FAQItem[] = [
     },
 ];
 
-export default function FAQ() {
+interface FAQProps {
+    items?: FAQItem[];
+}
+
+export default function FAQ({ items = defaultFaqItems }: FAQProps) {
     const [openIndex, setOpenIndex] = useState<number | null>(null);
     const grainRef = useRef<HTMLCanvasElement>(null);
     useGrain(grainRef);
@@ -81,7 +85,7 @@ export default function FAQ() {
 
                     {/* Right — accordion */}
                     <div className="space-y-2 lg:col-span-8 lg:space-y-3">
-                        {faqItems.map((item, i) => (
+                        {items.map((item, i) => (
                             <div
                                 key={i}
                                 className="group relative cursor-pointer"
