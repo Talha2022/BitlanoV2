@@ -3,9 +3,9 @@ export type ServiceOffer = {
     description?: string;
 };
 
-export type ServiceFAQ = {
-    question: string;
-    answer: string;
+export type ServiceProcessStep = {
+    title: string;
+    description: string;
 };
 
 export type ServiceData = {
@@ -17,7 +17,7 @@ export type ServiceData = {
     offers: (string | ServiceOffer)[];
     statement: string;
     stats: { value: string; label: string }[];
-    faqs: ServiceFAQ[];
+    process: ServiceProcessStep[];
 };
 
 export const services: Record<string, ServiceData> = {
@@ -56,26 +56,26 @@ export const services: Record<string, ServiceData> = {
             { value: '17', label: 'Awards' },
             { value: '7', label: 'Years of Experience' },
         ],
-        faqs: [
+        process: [
             {
-                question: 'What types of campaigns does Bitlano produce?',
-                answer: 'We create integrated brand, product launch, awareness, and performance campaigns across digital, social media, out-of-home, print, and experiential channels — tailored to your audience and business goals.',
+                title: 'Briefing & Audience Insight',
+                description: 'We analyze your brand positioning, target audience, and market dynamics to define clear campaign objectives and KPIs.',
             },
             {
-                question: 'How long does it take to plan and launch a campaign?',
-                answer: 'Depending on scope and production requirements, a campaign typically takes 4 to 8 weeks from strategic kickoff and concepting to final asset delivery and media launch.',
+                title: 'Creative Concepting',
+                description: 'We develop a bold guiding idea, messaging framework, and visual direction designed to cut through the noise across channels.',
             },
             {
-                question: 'Do you handle both creative concepting and production in-house?',
-                answer: 'Yes. From the guiding creative idea and copywriting to film, photography, motion design, and social-first assets, our in-house team manages the entire production pipeline.',
+                title: 'In-House Production',
+                description: 'Our team produces film, photography, motion design, and social-first assets with speed, craft, and consistent art direction.',
             },
             {
-                question: 'Can you manage media buying and cross-channel distribution?',
-                answer: 'We plan and orchestrate cross-channel media placements across paid social, display, search, and OOH, ensuring your creative reaches the right audience at the right moment.',
+                title: 'Cross-Channel Rollout',
+                description: 'We orchestrate placements across digital, paid social, OOH, and print so your message lands at the exact right moment.',
             },
             {
-                question: 'How do you measure campaign success and ROI?',
-                answer: 'We define clear KPIs before launch — from reach and brand lift to click-throughs and conversions — and provide transparent real-time reporting with continuous optimization.',
+                title: 'Performance & Optimization',
+                description: 'We track reach, engagement, and conversions in real time, continuously refining creatives and media spend for maximum ROI.',
             },
         ],
     },
@@ -114,26 +114,26 @@ export const services: Record<string, ServiceData> = {
             { value: '17', label: 'Awards' },
             { value: '7', label: 'Years of Experience' },
         ],
-        faqs: [
+        process: [
             {
-                question: 'Which social media platforms do you specialize in?',
-                answer: 'We create platform-native strategies and content for Instagram, TikTok, LinkedIn, YouTube Shorts, and Facebook — always adapting formats and storytelling to how each algorithm and community behaves.',
+                title: 'Channel Audit & Strategy',
+                description: 'We evaluate your current presence, competitors, and cultural trends to build a platform-native content framework.',
             },
             {
-                question: 'Do you handle content creation and filming?',
-                answer: 'Yes. We handle everything from monthly content planning and scripting to shooting, editing, motion graphics, and copywriting for Reels, TikToks, and static posts.',
+                title: 'Content Planning & Scripting',
+                description: 'We map out monthly editorial calendars, hooks, and storyboards tailored to Instagram, TikTok, LinkedIn, and YouTube Shorts.',
             },
             {
-                question: 'Do you also take over community management?',
-                answer: 'We can manage daily community engagement, respond to comments and messages in your brand voice, and actively nurture relationships with your followers.',
+                title: 'Native Production & Editing',
+                description: 'We shoot, edit, and animate fast-paced vertical videos and visual posts that feel native to every feed.',
             },
             {
-                question: 'How do you combine organic content with paid social ads?',
-                answer: 'We use organic content to test what resonates culturally and then amplify top-performing creatives through targeted Meta, TikTok, and LinkedIn ad campaigns for maximum ROI.',
+                title: 'Community & Paid Amplification',
+                description: 'We engage your community daily and amplify top-performing organic creatives through targeted paid social campaigns.',
             },
             {
-                question: 'How often will we receive performance reports?',
-                answer: 'You receive monthly performance reports breaking down reach, engagement, follower growth, and ad conversions, along with actionable recommendations for the next sprint.',
+                title: 'Analytics & Sprint Iteration',
+                description: 'We deliver clear monthly performance breakdowns and use real audience data to sharpen each upcoming content sprint.',
             },
         ],
     },
@@ -172,26 +172,26 @@ export const services: Record<string, ServiceData> = {
             { value: '17', label: 'Awards' },
             { value: '7', label: 'Years of Experience' },
         ],
-        faqs: [
+        process: [
             {
-                question: 'What is included in a full branding & design project?',
-                answer: 'A complete branding project typically covers brand strategy and positioning, logo design, typography, color systems, visual language, brand guidelines, and key collateral touchpoints.',
+                title: 'Brand Discovery & Positioning',
+                description: 'We uncover your core purpose, values, and competitive edge to establish a clear strategic foundation and tone of voice.',
             },
             {
-                question: 'How long does a brand identity or rebrand take?',
-                answer: 'Most brand identity projects take between 4 and 10 weeks, depending on whether we are refreshing an existing visual identity or building a comprehensive brand architecture from scratch.',
+                title: 'Visual Direction & Exploration',
+                description: 'We explore moodboards, typography, and color territories to define a distinctive visual language that fits your brand.',
             },
             {
-                question: 'Can you refresh our existing brand without losing recognition?',
-                answer: 'Yes. We specialize in strategic brand evolutions — preserving the equity and trust you have already built while modernizing your visual system for digital and print.',
+                title: 'Identity & Logo Craft',
+                description: 'We design iconic marks, custom typographic systems, and graphic elements built for legibility and lasting recognition.',
             },
             {
-                question: 'Will we receive comprehensive brand guidelines?',
-                answer: 'Every identity project concludes with a clear, practical brand manual or digital design system so your internal team and external partners can apply the brand consistently.',
+                title: 'Design System & Guidelines',
+                description: 'We document rules, spacing, and modular components in a practical brand manual for seamless team-wide consistency.',
             },
             {
-                question: 'Do you design packaging, print, and digital assets too?',
-                answer: 'Absolutely. Beyond the core identity, we design packaging, editorial layouts, pitch decks, social templates, and spatial branding so every touchpoint feels cohesive.',
+                title: 'Collateral & Rollout',
+                description: 'We extend your new identity across packaging, editorial layouts, pitch decks, and digital touchpoints.',
             },
         ],
     },
@@ -230,26 +230,26 @@ export const services: Record<string, ServiceData> = {
             { value: '17', label: 'Awards' },
             { value: '7', label: 'Years of Experience' },
         ],
-        faqs: [
+        process: [
             {
-                question: 'What is an Employer Value Proposition (EVP) and why do we need one?',
-                answer: 'Your EVP defines what makes working at your company genuinely unique. It aligns your internal culture with external recruitment messaging so you attract candidates who truly fit.',
+                title: 'Culture Workshops & EVP',
+                description: 'We interview your team and leadership to uncover what makes your workplace unique and craft an authentic Employer Value Proposition.',
             },
             {
-                question: 'How do you capture authentic employee stories?',
-                answer: 'We conduct workshops and interviews with your team and produce authentic photo and video portraits that showcase real people, real projects, and genuine workplace culture.',
+                title: 'Employee Storytelling',
+                description: 'We produce genuine photo and video portraits that showcase real people, real projects, and everyday team culture.',
             },
             {
-                question: 'Can you run targeted recruitment campaigns for hard-to-fill roles?',
-                answer: 'Yes. We build data-driven recruitment campaigns on LinkedIn, Instagram, TikTok, and job platforms to reach both active applicants and passive top talent.',
+                title: 'Career Experience Design',
+                description: 'We design high-converting career pages and streamlined application flows that turn interest into qualified applications.',
             },
             {
-                question: 'Do you also design career pages and onboarding materials?',
-                answer: 'We design high-converting career pages, application flows, and branded onboarding kits that create a seamless, memorable candidate experience from first click to first day.',
+                title: 'Targeted Recruitment Campaigns',
+                description: 'We launch data-driven campaigns on LinkedIn, Instagram, TikTok, and job platforms to reach active and passive talent.',
             },
             {
-                question: 'How quickly can we see results from employer branding?',
-                answer: 'Paid recruitment campaigns can generate qualified applications within weeks, while a holistic employer brand builds sustainable long-term talent attraction and lower hiring costs.',
+                title: 'Onboarding & Retention Assets',
+                description: 'We create branded welcome kits and internal guides that reinforce belonging from the first click to day one.',
             },
         ],
     },
@@ -288,26 +288,26 @@ export const services: Record<string, ServiceData> = {
             { value: '17', label: 'Awards' },
             { value: '7', label: 'Years of Experience' },
         ],
-        faqs: [
+        process: [
             {
-                question: 'How long does it take to design and develop a custom website?',
-                answer: 'Depending on complexity, custom animations, and integrations, a website project typically takes 4 to 12 weeks from wireframing and UX design to Webflow development and launch.',
+                title: 'Concept & Wireframing',
+                description: 'We define information architecture, prioritize content, and map user journeys into clear interactive wireframes.',
             },
             {
-                question: 'Why do you build websites primarily with Webflow?',
-                answer: 'Webflow gives us full creative freedom for bespoke design, smooth animations, and clean semantic code — while empowering your team to edit content effortlessly without developer bottlenecks.',
+                title: 'UX/UI Web Design',
+                description: 'We craft bespoke visual interfaces, typography, and motion concepts that guide visitors intuitively toward your goals.',
             },
             {
-                question: 'Will our new website be optimized for search engines (SEO)?',
-                answer: 'Yes. Every site includes technical on-page SEO: fast load times, clean HTML structure, responsive mobile-first layouts, metadata, and schema readiness to help you rank and convert.',
+                title: 'Webflow Development',
+                description: 'We build clean, responsive, and interactive sites with custom animations, CMS collections, and API or CRM integrations.',
             },
             {
-                question: 'Can you integrate APIs, CRM tools, or custom interactive features?',
-                answer: 'Absolutely. From custom filters and interactive product showcases to CRM, booking, and API integrations, we engineer websites tailored to your exact functional requirements.',
+                title: 'SEO & Performance QA',
+                description: 'We optimize loading speed, semantic structure, metadata, and mobile responsiveness across all devices and browsers.',
             },
             {
-                question: 'Do you provide training and ongoing support after launch?',
-                answer: 'We provide a tailored CMS handover for your team as well as ongoing maintenance, performance monitoring, and iterative feature support after your site goes live.',
+                title: 'Launch & CMS Handover',
+                description: 'We deploy your site smoothly, train your team on effortless content editing, and provide ongoing post-launch support.',
             },
         ],
     },

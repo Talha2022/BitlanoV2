@@ -5,7 +5,7 @@ import ServiceIntro from '@/components/subservice/service-intro';
 import ServiceOffers from '@/components/subservice/service-offers';
 import ServiceStatement from '@/components/subservice/service-statement';
 import OtherExpertise from '@/components/subservice/other-expertise';
-import FaqAccordion from '@/components/subservice/faq-accordion';
+import OurProcess from '@/components/subservice/our-process';
 import { services, type ServiceData } from '@/data/services';
 
 interface SubserviceProps {
@@ -62,11 +62,11 @@ export default function Subservice({ slug }: SubserviceProps) {
                             offers={serviceData.offers}
                         />
 
-                        {/* Section 6: Service FAQ */}
-                        <FaqAccordion
+                        {/* Section 6: Our Process */}
+                        <OurProcess
                             key={slug}
-                            eyebrow={`${serviceData.label} · FAQ`}
-                            items={serviceData.faqs}
+                            eyebrow="Our Process"
+                            items={serviceData.process}
                         />
 
                         {/* Divider Line */}
