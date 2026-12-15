@@ -1,6 +1,12 @@
 /**
  * Blog post data matching the original ESE Agency site.
  */
+export type BlogContentBlock =
+    | { type: 'heading'; text: string }
+    | { type: 'paragraph'; text: string }
+    | { type: 'image'; src: string; alt?: string }
+    | { type: 'video'; src: string; title?: string; aspectRatio?: number };
+
 export interface BlogPost {
     slug: string;
     href: string;
@@ -8,9 +14,14 @@ export interface BlogPost {
     title: string;
     img: string;
     srcset?: string;
+    heroImg?: string;
+    heroSrcset?: string;
     author?: string | null;
     authorAvatar?: string | null;
     readTime?: number | null;
+    date?: string | null;
+    description?: string;
+    content?: BlogContentBlock[];
 }
 
 const blogPosts: BlogPost[] = [
@@ -23,7 +34,85 @@ const blogPosts: BlogPost[] = [
         "srcset": "https://cdn.prod.website-files.com/651d15fb8f27f4a03c14ae8e/6a21854d66a091af9af3cead_ese-blog-thumbnail-denner-socceritos-p-500.jpg 500w, https://cdn.prod.website-files.com/651d15fb8f27f4a03c14ae8e/6a21854d66a091af9af3cead_ese-blog-thumbnail-denner-socceritos-p-800.jpg 800w, https://cdn.prod.website-files.com/651d15fb8f27f4a03c14ae8e/6a21854d66a091af9af3cead_ese-blog-thumbnail-denner-socceritos-p-1080.jpg 1080w, https://cdn.prod.website-files.com/651d15fb8f27f4a03c14ae8e/6a21854d66a091af9af3cead_ese-blog-thumbnail-denner-socceritos.jpg 1200w",
         "author": "Elia Binelli",
         "authorAvatar": "https://cdn.prod.website-files.com/651d15fb8f27f4a03c14ae8e/6ae3620cb2e2ed07fa7322cf_ese-profilbild-elia-03.jpg",
-        "readTime": 6
+        "readTime": 6,
+        "date": "5.27.2026",
+        "heroImg": "https://cdn.prod.website-files.com/651d15fb8f27f4a03c14ae8e/6a2185542173b8bdc8da8adf_ese-blog-hero-denner-socceritos.jpg",
+        "heroSrcset": "https://cdn.prod.website-files.com/651d15fb8f27f4a03c14ae8e/6a2185542173b8bdc8da8adf_ese-blog-hero-denner-socceritos-p-500.jpg 500w, https://cdn.prod.website-files.com/651d15fb8f27f4a03c14ae8e/6a2185542173b8bdc8da8adf_ese-blog-hero-denner-socceritos-p-800.jpg 800w, https://cdn.prod.website-files.com/651d15fb8f27f4a03c14ae8e/6a2185542173b8bdc8da8adf_ese-blog-hero-denner-socceritos-p-1080.jpg 1080w, https://cdn.prod.website-files.com/651d15fb8f27f4a03c14ae8e/6a2185542173b8bdc8da8adf_ese-blog-hero-denner-socceritos-p-1600.jpg 1600w, https://cdn.prod.website-files.com/651d15fb8f27f4a03c14ae8e/6a2185542173b8bdc8da8adf_ese-blog-hero-denner-socceritos.jpg 2000w",
+        "description": "ESE Agency inszeniert Denner-Western «The Socceritos» crossmedial – mit Nati-Stars, Terence Hill und WM-Fieber an jedem Touchpoint.",
+        "content": [
+            {
+                "type": "heading",
+                "text": "Rund um den Denner-Western «The Socceritos» von Manifesto Films kreiert die Zürcher Kreativ-Agentur ESE Agency die crossmediale Kampagne. Pünktlich zur WM in Amerika bringt der Schweizer Discounter eine ikonische Aufstellung auf die Leinwand. Darunter ist auch ein Comeback eines Kindheitsidols, bekannt aus Prügel-Plots und Western-Werken."
+            },
+            {
+                "type": "paragraph",
+                "text": "Wenn das Schweizer Discounter-Original zum Duell lädt, dann mit cineastischer Wucht. Der Streifen von Manifesto Films spielt zwar in der Wüste – aber ist keinesfalls verstaubt. Für die neue Kampagne rund um die Fussball-WM in Amerika hat Denner einen waschechten Western umgesetzt. Der Clou: Neben Nationalspielern wie Granit Xhaka und Zeki Amdouni sowie Fussballerin Ana Maria Marković kehrt mit Terence Hill eine Ikone des Genres zurück vor die Kamera. Die Idee rund um das Helden-Trio «Socceritos», welches den Fussball in der Western-Stadt retten wollen, stammt von Manifesto-Director Reto Salimbeni. Aus einem spontanen Foto sei ein ganzer Kurzfilm geworden. Auf den Cast angesprochen, meint er: «Ich bin ja immer dafür ‘oben rein’.» Für Raphael Werner, Markom-Leiter von Denner, ist der Film auch der Kick-off fürs anstehende WM-Fieber: «Wir wünschen allen Fussball- und Westernfans viel Spass und packende Fussballmomente mit den \"Socceritos\".»"
+            },
+            {
+                "type": "paragraph",
+                "text": "ESE Agency begleitet dieses Grossprojekt «The Socceritos» als Campaigning-Agentur und sorgt dafür, dass der Film – welcher für alle Kundinnen und Kunden gratis zum Streamen bereitsteht – weit über die TV-Geräte hinaus für Gesprächsstoff sorgt."
+            },
+            {
+                "type": "image",
+                "src": "https://cdn.prod.website-files.com/651d15fb8f27f4a03c14ae8e/6a2188296f15e8aadd278c76_DEN_Socceritos_PM_Filmposter_Mockup-2.jpg",
+                "alt": "Denner Socceritos Filmposter Mockup"
+            },
+            {
+                "type": "image",
+                "src": "https://cdn.prod.website-files.com/651d15fb8f27f4a03c14ae8e/6a218842d856b3a9f6446f3d_DEN_Socceritos_PM_Popcornverpackung_Mockup_03.jpg",
+                "alt": "Denner Socceritos Popcornverpackung Mockup"
+            },
+            {
+                "type": "heading",
+                "text": "Western-Vibe an der Hardbrücke"
+            },
+            {
+                "type": "paragraph",
+                "text": "Die Story rund um die hochkarätige Fussball-Clique erzählt eine klassische Helden-Story – passend zur Markenpositionierung von Denner. Schliesslich sieht er sich ebenfalls als «Robin Hood» im Schweizer Detailhandel. ESE Agency lässt diese Story crossmedial aufleben: von Social-Media-Assets, welche die Atmosphäre vom Set einfangen und den Cast in Challenges, Interviews und Entertainment-Content von einer ganz ungewohnten Seite zeigen, über Eigenmedien bis zu Point-of-Sale-Material. Tragtaschen, lebensechte Papp-Aufsteller, Inserate und vieles mehr wurde in Italo- bzw. Fussballo-Western-Optik aufbereitet. Das Herzstück der Kampagne ist das Megaposter ab dem 15. Juni bei der Zürcher Hardbrücke, welches die Nati-Stars und den altehrwürdigen Terence Hill während der ganzen WM an prominentem Platz thronen lässt."
+            },
+            {
+                "type": "image",
+                "src": "https://cdn.prod.website-files.com/651d15fb8f27f4a03c14ae8e/6a21885381fa96137afc4d68_DEN_Socceritos_PM_Megaposter_Mockup.jpg",
+                "alt": "Denner Socceritos Megaposter Mockup"
+            },
+            {
+                "type": "image",
+                "src": "https://cdn.prod.website-files.com/651d15fb8f27f4a03c14ae8e/6a218863948c2fbe6e6cb564_DEN_Socceritos_PM_Tasche_Mockup_02.jpg",
+                "alt": "Denner Socceritos Tasche Mockup"
+            },
+            {
+                "type": "heading",
+                "text": "Zuhause oder im Kino erleben"
+            },
+            {
+                "type": "paragraph",
+                "text": "Den Film gibt’s gratis zum Streamen. Die etwas exklusivere Experience auf der Kino-Leinwand: Auch die Premieren-Kommunikation wurde in Zusammenarbeit mit dem Zurich Film Festival und Blick wirksam in Szene gesetzt."
+            },
+            {
+                "type": "video",
+                "src": "https://www.youtube.com/embed/4iV8UzOnbrc",
+                "title": "The Socceritos | Der Film",
+                "aspectRatio": 33.723653395784545
+            },
+            {
+                "type": "heading",
+                "text": "Filmreife Inszenierung bis ins kleinste Detail"
+            },
+            {
+                "type": "paragraph",
+                "text": "Um die Schweiz-Fans noch tiefer in die Welt des Denner-Westerns eintauchen zu lassen, produzierte ESE Agency zudem ein umfangreiches Making-of, welches die Zusammenarbeit zwischen den Fussball-Stars und Terence Hill dokumentiert."
+            },
+            {
+                "type": "video",
+                "src": "https://player.vimeo.com/video/1198439996",
+                "title": "DEN_Socceritos_Making_of_Movie_1920x1080p_25f_Fullscale",
+                "aspectRatio": 33.802816901408455
+            },
+            {
+                "type": "paragraph",
+                "text": "Elia Binelli, Managing Director von ESE Agency, kommentiert: «Es war uns natürlich eine Ehre, mit solchen Idolen zusammenarbeiten zu dürfen. Wir freuen uns, den Streifen von Manifesto Films auch über die TV-Screens hinaus filmreif inszenieren zu dürfen und die Story an jedem Touchpoint der User Journey spürbar zu machen». ESE Agency blickt heute auf eine langjährige Zusammenarbeit mit Denner zurück, die das Markenprofil des Schweizer Discounters durch mutige Kommunikation nachhaltig geprägt hat. Zu den jüngsten Highlights dieser Partnerschaft zählen die viral gegangene Kampagne rund um den «Lidl-Herzklau», die Oster-Kampagne sowie die Inszenierung des Eishockey-Nati-Sponsorings und aufsehenerregende Content-Produktionen mit Persönlichkeiten wie Jule X oder MC Hero."
+            }
+        ]
     },
     {
         "slug": "ese-agency-neuer-arbeitgeberauftritt-fur-die-migros-gruppe",
