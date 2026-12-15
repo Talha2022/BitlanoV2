@@ -6,6 +6,7 @@ import ServiceOffers from '@/components/subservice/service-offers';
 import ServiceStatement from '@/components/subservice/service-statement';
 import OtherExpertise from '@/components/subservice/other-expertise';
 import OurProcess from '@/components/subservice/our-process';
+import ServiceFAQ from '@/components/subservice/service-faq';
 import { services, type ServiceData } from '@/data/services';
 
 interface SubserviceProps {
@@ -81,7 +82,17 @@ export default function Subservice({ slug }: SubserviceProps) {
                         {/* Divider Line */}
                         <div className="utl__line h-[1px] w-full bg-white/15" />
 
-                        {/* Section 5: Other Expertise */}
+                        {/* Section 5: Service FAQ */}
+                        <ServiceFAQ
+                            key={`faq-${slug}`}
+                            serviceLabel={serviceData.label}
+                            items={serviceData.faqs}
+                        />
+
+                        {/* Divider Line */}
+                        <div className="utl__line h-[1px] w-full bg-white/15" />
+
+                        {/* Section 6: Other Expertise */}
                         <OtherExpertise currentSlug={slug} />
                     </div>
                 </div>
