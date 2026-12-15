@@ -5,6 +5,7 @@ const links = [
     { label: 'Home', to: '/' },
     { label: 'Expertise', to: null, dropdown: true },
     { label: 'Agency', to: '/agency' },
+    { label: 'Blog', to: '/blog' },
     { label: 'Contact', to: '/contact' },
 ];
 
