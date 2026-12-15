@@ -1,13 +1,33 @@
-import { useEffect } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Head } from '@inertiajs/react';
 import StaticBackground from '@/components/contact/static-background';
 
 const keyvisual = '/assets/contact/main.jpg';
 
 export default function Contact() {
+    const [name, setName] = useState('');
+    const [email, setEmail] = useState('');
+    const [message, setMessage] = useState('');
+    const [submitted, setSubmitted] = useState(false);
+
     useEffect(() => {
         window.scrollTo(0, 0);
     }, []);
+
+    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (!name.trim() || !email.trim() || !message.trim()) {
+            return;
+        }
+        setSubmitted(true);
+    };
+
+    const handleReset = () => {
+        setName('');
+        setEmail('');
+        setMessage('');
+        setSubmitted(false);
+    };
 
     return (
         <>
@@ -15,7 +35,7 @@ export default function Contact() {
 
             {/* Main Split Layout */}
             <div className="flex min-h-screen w-full flex-1 flex-col lg:flex-row">
-                {/* LEFT COLUMN: Contact Cards & Details */}
+                {/* LEFT COLUMN: Contact Form */}
                 <div
                     className="relative z-10 order-last flex w-full flex-col justify-between px-6 pt-24 pb-10 sm:px-10 sm:pt-28 sm:pb-14 lg:order-first lg:w-[48%] lg:px-14 xl:w-[45%] 2xl:w-[42%]"
                     style={{ backgroundColor: '#1a1a1a' }}
@@ -23,150 +43,121 @@ export default function Contact() {
                     {/* TV static overlay scoped to left column */}
                     <StaticBackground />
 
-                    <div className="relative z-10">
-                        {/* Main Title */}
-                        <h1 className="mb-6 text-[56px] leading-none font-bold tracking-tight text-white sm:mb-8 sm:text-[68px] lg:text-[76px]">
-                            Contact
-                        </h1>
-
-                        {/* Card 1: Greeting */}
-                        <div className="mb-4 rounded-2xl border border-white/5 bg-transparent p-5 shadow-lg transition-all duration-300 hover:bg-[#313131] sm:mb-5 sm:p-6">
-                            <div className="flex items-start gap-4 sm:gap-5">
-                                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-neutral-600 to-neutral-800 shadow-md sm:h-20 sm:w-20">
-                                    <svg
-                                        className="h-8 w-8 text-white/60"
-                                        viewBox="0 0 24 24"
-                                        fill="currentColor"
-                                    >
-                                        <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z" />
-                                    </svg>
-                                </div>
-                                <div className="text-sm leading-snug text-white/80 sm:text-base sm:leading-relaxed">
-                                    Hi, we would be happy to help you with your
-                                    project. 👏
-                                    <br />
-                                    <span className="font-bold text-white">
-                                        Just write us an email
-                                    </span>
-                                    <br />
-                                    <a
-                                        href="mailto:info@bitlano.com"
-                                        className="font-bold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
-                                    >
-                                        info@bitlano.com
-                                    </a>
-                                    .
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* 3 Quick Action Buttons */}
-                        <div className="mb-3 grid grid-cols-3 gap-3">
-                            {/* Call */}
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    (window.location.href = 'tel:+41522123071')
-                                }
-                                className="flex cursor-pointer flex-col items-center justify-center rounded-xl bg-[#313131] p-4 text-center transition-colors hover:bg-[#3a3a3a]"
-                            >
-                                <svg
-                                    className="mb-2 h-5 w-5 text-white"
-                                    viewBox="0 0 24 24"
-                                    fill="currentColor"
-                                >
-                                    <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
-                                </svg>
-                                <span className="text-sm text-[#a0a0a0]">
-                                    Anrufen
-                                </span>
-                            </button>
-
-                            {/* Email */}
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    (window.location.href =
-                                        'mailto:info@bitlano.com')
-                                }
-                                className="flex cursor-pointer flex-col items-center justify-center rounded-xl bg-[#313131] p-4 text-center transition-colors hover:bg-[#3a3a3a]"
-                            >
-                                <svg
-                                    className="mb-2 h-5 w-5 text-white"
-                                    viewBox="0 0 24 24"
-                                    fill="currentColor"
-                                >
-                                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-                                </svg>
-                                <span className="text-sm text-[#a0a0a0]">
-                                    E-Mail
-                                </span>
-                            </button>
-
-                            {/* Route */}
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    window.open(
-                                        'https://maps.google.com/?q=Grubenstrasse+54+8045+Zurich+Switzerland',
-                                        '_blank',
-                                    )
-                                }
-                                className="flex cursor-pointer flex-col items-center justify-center rounded-xl bg-[#313131] p-4 text-center transition-colors hover:bg-[#3a3a3a]"
-                            >
-                                <svg
-                                    className="mb-2 h-5 w-5 text-white"
-                                    viewBox="0 0 24 24"
-                                    fill="currentColor"
-                                >
-                                    <path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z" />
-                                </svg>
-                                <span className="text-sm text-[#a0a0a0]">
-                                    Route
-                                </span>
-                            </button>
-                        </div>
-
-                        {/* Phone Detail */}
-                        <div className="mb-3 cursor-pointer rounded-xl bg-[#313131] p-4 transition-colors hover:bg-[#3a3a3a]">
-                            <p className="mb-1 text-sm text-[#a0a0a0]">
-                                Telefon
+                    <div className="relative z-10 flex flex-1 flex-col justify-between">
+                        <div>
+                            {/* Main Title */}
+                            <h1 className="mb-3 text-[56px] leading-none font-bold tracking-tight text-white sm:text-[68px] lg:text-[76px]">
+                                Contact
+                            </h1>
+                            <p className="mb-8 text-sm font-light leading-relaxed text-white/60 sm:text-base">
+                                Tell us about your project, timeline, and goals — we&apos;ll get back to you shortly.
                             </p>
-                            <a
-                                href="tel:+41522123071"
-                                className="block text-base text-white no-underline"
-                            >
-                                +41 52 212 30 71
-                            </a>
+
+                            {submitted ? (
+                                <div className="rounded-2xl border border-white/15 bg-[#262626] p-6 sm:p-8">
+                                    <p className="mb-2 text-lg font-medium text-white">
+                                        Thank you, {name}.
+                                    </p>
+                                    <p className="mb-6 text-sm font-light leading-relaxed text-white/70">
+                                        Your message has been received. We&apos;ll reach out to{' '}
+                                        <span className="text-white">{email}</span> as soon as possible.
+                                    </p>
+                                    <button
+                                        type="button"
+                                        onClick={handleReset}
+                                        className="cursor-pointer rounded-full border border-white/20 bg-white/10 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-white hover:text-black"
+                                    >
+                                        Send another message
+                                    </button>
+                                </div>
+                            ) : (
+                                <form onSubmit={handleSubmit} className="space-y-6">
+                                    {/* Name */}
+                                    <div>
+                                        <label
+                                            htmlFor="contact-name"
+                                            className="mb-1.5 block text-xs font-medium tracking-wide text-white/70 uppercase"
+                                        >
+                                            Name *
+                                        </label>
+                                        <input
+                                            id="contact-name"
+                                            type="text"
+                                            required
+                                            value={name}
+                                            onChange={(e) => setName(e.target.value)}
+                                            placeholder="Your name"
+                                            className="w-full rounded-none border-0 border-b border-white/20 bg-transparent px-0 py-3 text-sm text-white placeholder-white/35 transition-colors outline-none focus:border-white"
+                                        />
+                                    </div>
+
+                                    {/* Email */}
+                                    <div>
+                                        <label
+                                            htmlFor="contact-email"
+                                            className="mb-1.5 block text-xs font-medium tracking-wide text-white/70 uppercase"
+                                        >
+                                            Email *
+                                        </label>
+                                        <input
+                                            id="contact-email"
+                                            type="email"
+                                            required
+                                            value={email}
+                                            onChange={(e) => setEmail(e.target.value)}
+                                            placeholder="you@company.com"
+                                            className="w-full rounded-none border-0 border-b border-white/20 bg-transparent px-0 py-3 text-sm text-white placeholder-white/35 transition-colors outline-none focus:border-white"
+                                        />
+                                    </div>
+
+                                    {/* Message */}
+                                    <div>
+                                        <label
+                                            htmlFor="contact-message"
+                                            className="mb-1.5 block text-xs font-medium tracking-wide text-white/70 uppercase"
+                                        >
+                                            Message *
+                                        </label>
+                                        <textarea
+                                            id="contact-message"
+                                            required
+                                            rows={4}
+                                            value={message}
+                                            onChange={(e) => setMessage(e.target.value)}
+                                            placeholder="Tell us about your project..."
+                                            className="w-full resize-none rounded-none border-0 border-b border-white/20 bg-transparent px-0 py-3 text-sm text-white placeholder-white/35 transition-colors outline-none focus:border-white"
+                                        />
+                                    </div>
+
+                                    {/* Submit */}
+                                    <div className="pt-2">
+                                        <button
+                                            type="submit"
+                                            className="group inline-flex w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-white px-7 py-4 text-sm font-medium text-black transition-all duration-300 hover:bg-white/90 sm:w-auto"
+                                        >
+                                            <span>Send Message</span>
+                                            <svg
+                                                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                                viewBox="0 0 12 12"
+                                                fill="currentColor"
+                                            >
+                                                <polygon points="2.8,1.5 2.8,2.9 8.2,2.9 1.5,9.6 2.4,10.5 9.2,3.7 9.2,9.5 10.5,9.5 10.5,1.5" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </form>
+                            )}
                         </div>
 
-                        {/* Email Detail */}
-                        <div className="mb-3 cursor-pointer rounded-xl bg-[#313131] p-4 transition-colors hover:bg-[#3a3a3a]">
-                            <p className="mb-1 text-sm text-[#a0a0a0]">
-                                E-Mail
-                            </p>
+                        {/* Subtle direct email footer */}
+                        <div className="mt-10 border-t border-white/10 pt-5 text-xs text-white/50">
+                            Prefer email?{' '}
                             <a
                                 href="mailto:info@bitlano.com"
-                                className="block text-base text-white no-underline"
+                                className="text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white"
                             >
                                 info@bitlano.com
                             </a>
-                        </div>
-
-                        {/* Address Detail */}
-                        <div className="rounded-xl bg-[#313131] p-4 transition-colors">
-                            <p className="mb-1 text-sm text-[#a0a0a0]">
-                                Adresse
-                            </p>
-                            <div className="text-base leading-snug text-white">
-                                Bitlano
-                                <br />
-                                Grubenstrasse 54
-                                <br />
-                                8045 Zürich
-                                <br />
-                                Schweiz
-                            </div>
                         </div>
                     </div>
                 </div>

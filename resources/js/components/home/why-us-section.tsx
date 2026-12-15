@@ -8,7 +8,7 @@ const sections = [
         title: 'Brand Identity & Strategy',
         background:
             'linear-gradient(135deg, #200122 0%, #6f0000 100%)',
-        foregroundImage: '/assets/homepage/expertise-branding.jpg',
+        foregroundImage: '/assets/homepage/expertise-branding.png',
     },
     {
         title: 'Websites & Digital Products',
@@ -72,7 +72,7 @@ export default function WhyUsSection() {
                         </p>
                     </motion.div>
 
-                    
+
                 </div>
             </section>
 
