@@ -416,7 +416,7 @@ export default function Navbar({ transparent = false }: Props) {
                     {/* Navigation list */}
                     <div className="flex flex-1 flex-col justify-start px-6 pt-8 pb-12">
                         {mobileSubmenu === null ? (
-                            <div className="flex flex-col space-y-4">
+                            <div className="flex flex-col space-y-6">
                                 <Link
                                     href="/"
                                     onClick={() => setIsMobileMenuOpen(false)}
@@ -462,6 +462,13 @@ export default function Navbar({ transparent = false }: Props) {
                                     className="text-4xl font-semibold tracking-tight text-white no-underline transition-colors hover:text-white/80 sm:text-5xl"
                                 >
                                     Contact
+                                </Link>
+                                <Link
+                                    href="/blog"
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    className="text-4xl font-semibold tracking-tight text-white no-underline transition-colors hover:text-white/80 sm:text-5xl"
+                                >
+                                    Blog
                                 </Link>
                             </div>
                         ) : (
