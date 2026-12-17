@@ -15,7 +15,9 @@ const linkStyle: React.CSSProperties = {
     fontWeight: 400,
     color: 'rgba(255,255,255,0.85)',
     textDecoration: 'none',
-    lineHeight: '1.6',
+    lineHeight: '1.4',
+    paddingTop: '4px',
+    paddingBottom: '4px',
     transition: 'color 0.2s ease',
     display: 'inline-block',
 };
@@ -37,29 +39,6 @@ const legalLinkStyle: React.CSSProperties = {
     color: '#9d9d9d',
     textDecoration: 'none',
     transition: 'color 0.2s ease',
-};
-
-const inputStyle: React.CSSProperties = {
-    padding: '8px',
-    borderRadius: '4px',
-    border: '1px solid #555',
-    background: '#222',
-    color: '#fff',
-    fontSize: '14px',
-};
-
-const textareaStyle: React.CSSProperties = {
-    ...inputStyle,
-    resize: 'vertical',
-};
-
-const buttonStyle: React.CSSProperties = {
-    padding: '8px 16px',
-    background: '#fff',
-    color: '#000',
-    border: 'none',
-    borderRadius: '4px',
-    cursor: 'pointer',
 };
 
 /* ─── Accordion item (mobile only) ─── */
@@ -221,7 +200,7 @@ export default function Footer() {
                 { name: 'Blog', to: '/blog' },
                 { name: 'History', to: '/history' },
             ].map((item) => (
-                <li key={item.name} style={{ marginBottom: '10px' }}>
+                <li key={item.name}>
                     <Link
                         href={item.to}
                         style={linkStyle}
@@ -244,7 +223,7 @@ export default function Footer() {
                 { name: 'AI & Automation', to: '/expertise/ai-automation' },
                 { name: 'Creative & Motion', to: '/expertise/creative-motion' },
             ].map((item) => (
-                <li key={item.name} style={{ marginBottom: '10px' }}>
+                <li key={item.name}>
                     <Link
                         href={item.to}
                         style={linkStyle}
@@ -266,7 +245,7 @@ export default function Footer() {
                 { name: 'Webflow', url: 'https://webflow.com' },
                 { name: 'Awwwards', url: 'https://awwwards.com' },
             ].map((item) => (
-                <li key={item.name} style={{ marginBottom: '10px' }}>
+                <li key={item.name}>
                     <a
                         href={item.url}
                         target="_blank"
@@ -285,10 +264,10 @@ export default function Footer() {
     return (
         <footer
             style={{
-                background: '#1a1a1a',
+                background: '#1f1f1f',
                 position: 'relative',
                 overflow: 'hidden',
-                fontFamily: "'Inter', system-ui, sans-serif",
+                fontFamily: 'inherit',
             }}
         >
             {/* Animated TV static */}
@@ -363,65 +342,62 @@ export default function Footer() {
                 </div>
 
                 {/* ── DESKTOP LAYOUT (hidden on mobile) ── */}
-                <div className="hidden sm:block" style={{ padding: '80px 60px 0' }}>
-                    {/* Top row: Logo + 4 Columns */}
+                <div
+                    className="hidden sm:block"
+                    style={{
+                        maxWidth: '2000px',
+                        margin: '0 auto',
+                        padding: '80px 60px 0',
+                    }}
+                >
+                    {/* Top row: Logo left (margin-right: auto) + 4 Columns right with 8vw gap */}
                     <div
                         style={{
                             display: 'flex',
-                            gap: '80px',
-                            marginBottom: '80px',
-                            flexWrap: 'wrap',
+                            justifyContent: 'flex-start',
                             alignItems: 'flex-start',
+                            gap: '8vw',
+                            marginBottom: '80px',
                         }}
                     >
                         {/* Logo */}
-                        <div style={{ flexShrink: 0, minWidth: '130px', paddingTop: '2px' }}>
+                        <div style={{ marginRight: 'auto', flexShrink: 0, paddingTop: '2px' }}>
                             <Link
                                 href="/"
                                 style={{
                                     color: '#fff',
                                     textDecoration: 'none',
-                                    fontSize: '14px',
-                                    fontWeight: 500,
-                                    letterSpacing: '-0.01em',
+                                    fontSize: '20px',
+                                    fontWeight: 600,
+                                    letterSpacing: '-0.02em',
                                     lineHeight: 1,
+                                    display: 'inline-block',
                                 }}
                             >
                                 bitlano
-                                <span style={{ fontSize: '8px', verticalAlign: 'super', marginLeft: '1px' }}>™</span>
+                                <span style={{ fontSize: '9px', verticalAlign: 'super', marginLeft: '1px' }}>™</span>
                             </Link>
                         </div>
 
-                        {/* Columns grid */}
-                        <div
-                            style={{
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(4, auto)',
-                                gap: '60px',
-                                flex: 1,
-                                minWidth: 0,
-                            }}
-                        >
-                            {/* Contact */}
-                            <div>
-                                <p style={headingStyle}>Contact</p>
-                                {contactContent}
-                            </div>
-                            {/* Pages */}
-                            <div>
-                                <p style={headingStyle}>Pages</p>
-                                {pagesContent}
-                            </div>
-                            {/* Expertise */}
-                            <div>
-                                <p style={headingStyle}>Expertise</p>
-                                {expertiseContent}
-                            </div>
-                            {/* Links */}
-                            <div>
-                                <p style={headingStyle}>Links</p>
-                                {linksContent}
-                            </div>
+                        {/* Contact */}
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                            <p style={{ ...headingStyle, margin: 0 }}>Contact</p>
+                            {contactContent}
+                        </div>
+                        {/* Pages */}
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                            <p style={{ ...headingStyle, margin: 0 }}>Pages</p>
+                            {pagesContent}
+                        </div>
+                        {/* Expertise */}
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                            <p style={{ ...headingStyle, margin: 0 }}>Expertise</p>
+                            {expertiseContent}
+                        </div>
+                        {/* Links */}
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                            <p style={{ ...headingStyle, margin: 0 }}>Links</p>
+                            {linksContent}
                         </div>
                     </div>
 
@@ -432,7 +408,7 @@ export default function Footer() {
                             justifyContent: 'space-between',
                             alignItems: 'center',
                             gap: '20px',
-                            padding: '20px 0',
+                            padding: '12px 0',
                             flexWrap: 'wrap',
                         }}
                     >
@@ -459,13 +435,16 @@ export default function Footer() {
                 </div>
             </div>
 
-            {/* Giant animated CTA marquee — both layouts */}
+            {/* Giant animated CTA marquee — matching .foo__cta__wrapper */}
             <div
+                className="foo__cta-marquee-wrap"
                 style={{
                     overflow: 'hidden',
                     whiteSpace: 'nowrap',
-                    paddingTop: '10px',
-                    lineHeight: 0.88,
+                    paddingTop: '0',
+                    marginTop: '-0.2em',
+                    fontSize: '18vw',
+                    fontWeight: 500,
                     position: 'relative',
                     zIndex: 1,
                 }}
@@ -475,6 +454,7 @@ export default function Footer() {
                     style={{
                         textDecoration: 'none',
                         display: 'inline-flex',
+                        alignItems: 'stretch',
                         animation: 'footerMarquee 22s linear infinite',
                     }}
                     aria-label="Get in Contact"
@@ -485,14 +465,18 @@ export default function Footer() {
                             <span
                                 key={i}
                                 style={{
-                                    fontSize: 'clamp(80px, 13vw, 210px)',
+                                    fontSize: 'inherit',
                                     fontWeight: 500,
                                     color: 'rgba(255,255,255,0.97)',
-                                    letterSpacing: '-0.03em',
-                                    lineHeight: 0.88,
-                                    paddingRight: '0.4em',
-                                    fontFamily: "'Inter', system-ui, sans-serif",
+                                    letterSpacing: '-0.05em',
+                                    lineHeight: 1,
+                                    marginTop: '-0.15em',
+                                    marginBottom: '-0.1em',
+                                    paddingLeft: '0.2em',
+                                    paddingRight: '0.2em',
+                                    fontFamily: 'inherit',
                                     display: 'inline-block',
+                                    whiteSpace: 'nowrap',
                                 }}
                             >
                                 Get in Contact
@@ -501,11 +485,17 @@ export default function Footer() {
                 </Link>
             </div>
 
-            {/* Keyframe animation */}
+            {/* Keyframe animation & responsive marquee size */}
             <style>{`
                 @keyframes footerMarquee {
                     from { transform: translateX(0); }
                     to   { transform: translateX(-50%); }
+                }
+                @media (max-width: 991px) {
+                    .foo__cta-marquee-wrap { font-size: 25vw !important; }
+                }
+                @media (max-width: 767px) {
+                    .foo__cta-marquee-wrap { font-size: 30vw !important; }
                 }
             `}</style>
         </footer>
